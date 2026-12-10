@@ -1,0 +1,46 @@
+# day74_ex.py
+
+# Code runner 실행 : Ctrl + Alt + N
+print("Hello, World!")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
