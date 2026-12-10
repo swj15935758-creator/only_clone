@@ -3,11 +3,12 @@
 
 import os
 import re
-from collections import Counter
 from dataclasses import dataclass
+
 from dotenv import load_dotenv
 from openai import OpenAI
-from util.print_util import pp
+
+from util.print_util import pp, up
 
 load_dotenv()
 
@@ -25,7 +26,6 @@ DOCS = [
     Document("K03", "교육센터 장비 대여", "노트북 대여 기간은 최대 7일입니다. 연장하려면 담당자 승인이 필요합니다."),
     Document("K04", "교육센터 주차 안내", "방문객 주차는 무료 2시간이며 초과 시 유료입니다."),
 ]
-
 # 토크나이징 함수
 def tokenize(text: str) -> list:
     return re.findall(r'[가-힣A-Za-z0-9]+', text.lower())

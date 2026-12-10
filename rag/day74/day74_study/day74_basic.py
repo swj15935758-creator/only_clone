@@ -13,6 +13,7 @@
 
 import re
 from dataclasses import dataclass
+
 from util.print_util import pp
 
 
@@ -53,7 +54,7 @@ def retrieval(question, docs):
 
     return ranked
 
-
+# 검색 결과를 LLM에 전달할 문서 컨텍스트 문자열로 변환하는 함수
 def answer(question):
     ranked = retrieval(question, records)
 

@@ -2,7 +2,9 @@
 # 벡터 그래프 시각화
 
 import numpy as np
+
 import matplotlib.pyplot as plt
+
 from util.print_util import pp
 
 # 비교할 벡터 생성

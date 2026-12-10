@@ -3,8 +3,6 @@
 
 import numpy as np
 
-from util.print_util import pp
-
 # 비교할 두개 벡터 정의
 a = np.array([1, 2])
 b = np.array([2, 3])

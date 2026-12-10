@@ -14,8 +14,10 @@
 import os
 import re
 from dataclasses import dataclass
+
 from dotenv import load_dotenv
 from openai import OpenAI
+
 from util.print_util import pp
 
 load_dotenv()
