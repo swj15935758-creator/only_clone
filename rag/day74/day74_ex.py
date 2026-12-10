@@ -7,7 +7,7 @@ from collections import Counter
 from dataclasses import dataclass
 from dotenv import load_dotenv
 from openai import OpenAI
-from util.print_util import pp, up
+from util.print_util import pp
 
 load_dotenv()
 
