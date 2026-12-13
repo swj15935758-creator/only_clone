@@ -7,8 +7,10 @@ import hashlib
 import json
 import re
 from pathlib import Path
+
 import chromadb
 from sentence_transformers import SentenceTransformer
+
 from util.print_util import pp, up
 
 ROOT = Path(__file__).resolve().parent
