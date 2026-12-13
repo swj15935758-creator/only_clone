@@ -1,10 +1,11 @@
 # day75_ex2.py
 # 의미 임베딩 코사인 유사도 시각화
 
+import matplotlib.pyplot as plt
+import numpy as np
 from sentence_transformers import SentenceTransformer
 from sklearn.metrics.pairwise import cosine_similarity
-import numpy as np
-import matplotlib.pyplot as plt
+
 from util.print_util import pp, up
 
 model = SentenceTransformer(
@@ -50,20 +51,3 @@ plt.tight_layout()
 plt.show()
 
 up(5)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
