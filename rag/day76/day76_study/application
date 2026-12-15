@@ -3,8 +3,10 @@
 
 import csv
 from pathlib import Path
+
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
+
 from util.print_util import pp, up
 
 DOCS = [

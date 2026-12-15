@@ -6,7 +6,6 @@ from sklearn.metrics.pairwise import cosine_similarity
 
 from util.print_util import pp
 
-
 PLACES = [
     {"id": "T1", "region": "강원", "type": "해변", "text": "바다 해변 산책 일출"},
     {"id": "T2", "region": "강원", "type": "산", "text": "숲 등산 산책 계곡"},
