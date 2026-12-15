@@ -10,7 +10,7 @@
 # service 필터를 적용한 경우도 비교하고 CSV 저장합니다.
 # 필터 누락 위험과 접근 권한 필터의 차이를 설명합니다.
 
-import csv
+import csv  # noqa: I001
 import json
 from pathlib import Path
 
@@ -279,7 +279,7 @@ def main():
         k=3,
         filters={'service': '네트워크'}
     ):
-        print(
+        pp(
             f"{doc['ticket_id']} | "
             f"{doc['service']} | "
             f"{doc['urgency']} | "
