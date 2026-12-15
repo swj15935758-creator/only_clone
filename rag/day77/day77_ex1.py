@@ -1,4 +1,4 @@
-# day77_ex1.py
+# day77_ex.py
 # 주제: RAG 근거 기반 답변 생성 및 검색/생성 품질 평가
 
 import csv
