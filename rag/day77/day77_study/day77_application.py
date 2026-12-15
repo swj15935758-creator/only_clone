@@ -5,14 +5,8 @@
 
 
 import csv
-import os
-import re
 from pathlib import Path
 
-import chromadb
-import fitz  # pdf 텍스트 추출
-from dotenv import load_dotenv
-from sentence_transformers import SentenceTransformer
 
 from util.print_util import pp
 
