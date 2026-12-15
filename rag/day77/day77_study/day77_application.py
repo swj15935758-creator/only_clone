@@ -7,7 +7,6 @@
 import csv
 from pathlib import Path
 
-
 from util.print_util import pp
 
 # 요구사항
