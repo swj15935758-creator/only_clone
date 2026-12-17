@@ -83,7 +83,7 @@ def main():
         print(f"[입력 오류] {error}")
     except OSError as error:
         print(f"[파일 시스템 오류] {error}")
-    except Exception as error:
+    except Exception as error:  # noqa: BLE001
         print(f"[예상하지 못한 오류] {error}")
 
 
