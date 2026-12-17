@@ -3,7 +3,7 @@
 
 from pathlib import Path
 
-SUBJECT_NAME = "rag"  # 과정명
+SUBJECT_NAME = "langchain"  # 과정명
 
 
 # 폴더 생성 함수
@@ -58,14 +58,6 @@ def main():
             print(f"day{day_str}_study 폴더가 생성되었습니다.")
         else:
             print(f"day{day_str}_study 폴더가 이미 존재합니다.")
-
-        # assets 폴더
-        assets_path = study_path / "assets"
-
-        if make_directory(assets_path):
-            print(f"{assets_path} 폴더가 생성되었습니다.")
-        else:
-            print(f"{assets_path} 폴더가 이미 존재합니다.")
 
         # day2_ex.py는 day2 폴더에 생성
         ex_file_path = day_path / f"day{day_str}_ex.py"
