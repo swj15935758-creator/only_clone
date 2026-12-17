@@ -20,7 +20,6 @@ PREVIOUS_PATH = ROOT / 'data' / 'events_previous.json'
 CURRENT_PATH = ROOT / 'data' / 'events_current.json'
 REPORT_PATH = ROOT / 'output' / 'event_changes.json'
 
-
 def load_events(path):
     with path.open(encoding='utf-8') as file:
         events = json.load(file)
