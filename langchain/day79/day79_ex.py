@@ -2,14 +2,12 @@
 # 주제: LanChain : prompt > OpenAI Model > Parser > Chain
 
 import os
-from pathlib import Path
 
 from dotenv import load_dotenv
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate, PromptTemplate
 from langchain_core.runnables import RunnableLambda
 from langchain_openai import ChatOpenAI
-from openai import OpenAI
 
 from util.print_util import pp
 

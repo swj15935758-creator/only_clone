@@ -13,15 +13,15 @@
 
 # 완료 기준: 모델 교체가 다른 컴포넌트의 수정 없이 가능합니다.
 
-import os
 import argparse
+import os
 from pathlib import Path
 
 from dotenv import load_dotenv
+from langchain_core.messages import AIMessage
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnableLambda
-from langchain_core.messages import AIMessage
 from langchain_openai import ChatOpenAI
 
 from util.print_util import pp
