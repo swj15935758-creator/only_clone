@@ -124,9 +124,11 @@ def main():
     result_90 = summary(chunks_90,'chunks_90')
     result_180 = summary(chunks_180,'chunks_180')
 
+    # 청크 확인
     check_chunks(chunks_90, pdf_docs)
     check_chunks(chunks_180, pdf_docs)
 
+    # csv로 저장
     save_csv([result_90, result_180])
 
 if __name__==('__main__'):

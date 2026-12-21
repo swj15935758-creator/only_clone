@@ -65,15 +65,13 @@ def show_chunks(chunks):
 
 # 6. 0 < 청크
 def main():
-    txt = load_document()
+    txt = load_document() # txt 로드
     # pp(txt) # 확인용 함수
-    show_cafe_data(txt)
-
-    txt = add_columns(txt)
-    chunks = split_docs(txt)
-    show_chunks(chunks)
-
-    assert len(chunks) > 0, '청크가 존재하지 않습니다.'
+    show_cafe_data(txt) # data출력
+    txt = add_columns(txt) # 컬럼 추가
+    chunks = split_docs(txt) # 청크 분할
+    show_chunks(chunks) # 분할 상태 출력
+    assert len(chunks) > 0, '청크가 존재하지 않습니다.' # 청크가 < 0일때 assert 발생
 
 if __name__==('__main__'):
     main()
