@@ -29,6 +29,7 @@ BASE = Path(__file__).resolve().parent
 DATA = BASE / 'data'
 OUT = BASE / 'output'
 
+# 1. txt 파일로드
 def load_documents():
     files = sorted(DATA.glob('장애보고서_*.txt'))
     documents = []
@@ -42,6 +43,7 @@ def load_documents():
 
     return documents
 
+# 2. 컬럼추가
 def add_columns(docs):
     for doc in docs:
         doc.metadata['incident_id'] = Path(doc.metadata['source']).stem
@@ -49,6 +51,7 @@ def add_columns(docs):
 
     return docs
 
+# 3. 청크 분할
 def split_docs(documents, size=90, overlap=15):
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=size,
@@ -58,18 +61,21 @@ def split_docs(documents, size=90, overlap=15):
     )
     return splitter.split_documents(documents)
 
+# 4. 청크 필터링 > 공백제거
 def filter_chunks(chunks):
     return [
         chunk for chunk in chunks
         if chunk.page_content.strip()
     ]
 
+# 5. 문서별 인덱싱
 def add_chunk_id(chunks):
     for idx, chunk in enumerate(chunks, start=1):
         chunk.metadata['chunk_id'] = f'INC-{idx:03d}'
 
     return chunks
 
+# 6. 요약 집계
 def summary(chunks):
     pp('[원본별 청크 집계]')
     pp('전체 청크 개수:', len(chunks))
@@ -91,6 +97,7 @@ def summary(chunks):
 
     return results
 
+# 7. 청크 확인
 def check_chunks(chunks, documents):
     assert len(chunks) > 0, '청크가 존재하지 않습니다.'
 
@@ -124,6 +131,8 @@ def check_chunks(chunks, documents):
 
     pp('청크 검사 완료')
 
+# 8. 저장
+# json 저장
 def save_jsonl(chunks):
     OUT.mkdir(parents=True, exist_ok=True)
     file_path = OUT / 'incidents_chunks.jsonl'
@@ -139,6 +148,7 @@ def save_jsonl(chunks):
 
     pp('JSONL 저장 경로:', str(file_path))
 
+# csv 저장
 def save_csv(results):
     OUT.mkdir(parents=True, exist_ok=True)
     file_path = OUT / 'incidents_report.csv'
@@ -154,19 +164,15 @@ def save_csv(results):
     pp('CSV 저장 경로:', str(file_path))
 
 def main():
-    documents = load_documents()
-    documents = add_columns(documents)
-
-    chunks = split_docs(documents)
-    chunks = filter_chunks(chunks)
-    chunks = add_chunk_id(chunks)
-
-    check_chunks(chunks, documents)
-
-    results = summary(chunks)
-
-    save_jsonl(chunks)
-    save_csv(results)
+    documents = load_documents()# 문서로드
+    documents = add_columns(documents)# 컬럼추가
+    chunks = split_docs(documents)# 청크 분할
+    chunks = filter_chunks(chunks)# 청크 분할
+    chunks = add_chunk_id(chunks)# 인덱싱 
+    check_chunks(chunks, documents)# 청크 확인
+    results = summary(chunks)# summary
+    save_jsonl(chunks)# jsonl저장
+    save_csv(results)# csv저장
 
 if __name__ == '__main__':
     main()
