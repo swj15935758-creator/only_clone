@@ -235,27 +235,27 @@ def write_json(path,result):
 
 
 def main():
-    indexes = index_items(items)
-    chunks = build_chunks(indexes)
-    embedding = h_f_embeddings(MODEL,QUERY)
-    store = get_store(embedding,chunks)
+    indexes = index_items(items) # 인덱싱
+    chunks = build_chunks(indexes) # 청크 구성
+    embedding = h_f_embeddings(MODEL,QUERY) # 임베딩
+    store = get_store(embedding,chunks) # 크로마 db 저장 및 생성
 
-    similarity = search_similarity(store,QUERY)
-    mmr = search_mmr(store,QUERY)
-    filtered = search_filter(store,QUERY)
+    similarity = search_similarity(store,QUERY) # 유사도
+    mmr = search_mmr(store,QUERY) # mmr
+    filtered = search_filter(store,QUERY) # 필터링
 
-    similarity_rows = build_results(similarity)
-    mmr_rows = build_results(mmr)
-    filtered_rows = build_results(filtered)
+    similarity_rows = build_results(similarity) # 유사도 데이터 준비
+    mmr_rows = build_results(mmr) # mmr 데이터 준비
+    filtered_rows = build_results(filtered) # 필터 데이터 준비
 
-    result = compare_results(
+    result = compare_results( # 값비교
         similarity_rows,
         mmr_rows,
         filtered_rows
     )
 
-    show_results(result)
-    write_json(OUT_DIR / 'job_search_results.json',result)
+    show_results(result) # 결과 보여주기
+    write_json(OUT_DIR / 'job_search_results.json',result) #저장
 
 
 if __name__=='__main__':
