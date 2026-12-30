@@ -3,15 +3,16 @@
 
 import os
 from pathlib import Path
+
 from dotenv import load_dotenv
-from langchain_openai import ChatOpenAI
-from langchain_openai import OpenAIEmbeddings
 from langchain_community.document_loaders import DirectoryLoader, PyPDFLoader
-from langchain_core.vectorstores import InMemoryVectorStore
-from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
+from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnablePassthrough
+from langchain_core.vectorstores import InMemoryVectorStore
+from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
+
 from util.print_util import pp, up
 
 load_dotenv(override=True)
@@ -140,7 +141,7 @@ while True:
 up(5)
 
 
-
+# DirectoryLoader: 폴더에 있는 여러 지정된 로더를 이용해 한번에 읽는 클래스
 
 
 

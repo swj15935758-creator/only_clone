@@ -1,0 +1,2 @@
+2026-12-24 09:03:00 ERROR upstream timeout
+2026-12-24 09:05:00 ERROR document not found
