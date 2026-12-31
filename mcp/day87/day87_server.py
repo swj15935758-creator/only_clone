@@ -1,5 +1,6 @@
 # day87_server.py
 # MCP 서버: 조회만 허용하는 교육용 도구 2개
+# 설치: python -m pip install mcp==1.29.0~~~
 
 from mcp.server.fastmcp import FastMCP  # MCP Python SDK v1
 

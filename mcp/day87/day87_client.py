@@ -4,8 +4,10 @@
 import asyncio  # 비동기 실행
 import sys
 from pathlib import Path
-from mcp import ClientSession, StdioServerParameters  # MCP 연결
+
 from mcp.client.stdio import stdio_client  # 표준 입출력 통신
+
+from mcp import ClientSession, StdioServerParameters  # MCP 연결
 
 SERVER = Path(__file__).resolve().with_name("day87_server.py")  # 서버 경로
 
